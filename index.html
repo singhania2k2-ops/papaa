@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>papa</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Papa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(ellipse at bottom,#14001f 0%,#000000 100%);
+color:white;
+overflow:hidden;
+padding:15px;
+}
+
+/* STARS */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* FLOATING HEARTS */
+.heart{
+position:absolute;
+font-size:20px;
+color:#ff4d6d;
+text-shadow:0 0 10px #ff1744,0 0 20px #ff1744;
+animation:float 10s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.8);}
+100%{transform:translateY(-10vh) scale(1.3);}
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:25px 20px;
+border-radius:20px;
+width:100%;
+max-width:500px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,0,80,0.3);
+animation:fade 0.5s ease;
+position:relative;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.95);}
+to{opacity:1;transform:scale(1);}
+}
+
+h1,h2{
+font-family:'Cormorant Garamond',serif;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:25px;
+cursor:pointer;
+background:linear-gradient(45deg,#ff1744,#ff8fab);
+color:white;
+font-weight:500;
+font-size:14px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.03);
+box-shadow:0 0 15px rgba(255,0,80,0.6);
+}
+
+.page{display:none;}
+.active{display:block;}
+
+.wrongBox{
+position:absolute;
+bottom:-45px;
+left:50%;
+transform:translateX(-50%);
+background:#ff1744;
+padding:8px 15px;
+border-radius:20px;
+font-size:13px;
+opacity:0;
+transition:0.4s;
+white-space:nowrap;
+}
+
+.showWrong{
+opacity:1;
+bottom:-25px;
+}
+
+.shake{animation:shake 0.4s;}
+@keyframes shake{
+0%,100%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+75%{transform:translateX(5px);}
+}
+
+/* ENVELOPE */
+.envelope{
+width:200px;
+height:130px;
+background:#fff;
+margin:20px auto;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:#ff8fab;
+clip-path:polygon(0 0,100% 0,50% 50%);
+transition:0.6s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+transform-origin:top;
+}
+
+.letter{
+position:absolute;
+top:15px;
+left:10%;
+width:80%;
+background:white;
+color:black;
+padding:12px;
+border-radius:10px;
+font-size:12px;
+opacity:0;
+transform:translateY(20px);
+transition:0.6s;
+max-height:200px;
+overflow:auto;
+}
+
+.open .letter{
+opacity:1;
+transform:translateY(-50px);
+}
+
+/* CERTIFICATE */
+.certificate{
+background:white;
+color:black;
+padding:25px;
+border-radius:20px;
+border:6px solid gold;
+box-shadow:0 0 40px gold;
+text-align:center;
+}
+
+@media (max-width:400px){
+h1{font-size:22px;}
+h2{font-size:18px;}
+button{font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<script>
+/* STARS */
+for(let i=0;i<80;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+star.style.animationDuration=1+Math.random()*3+"s";
+document.body.appendChild(star);
+}
+
+/* HEARTS */
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=8+Math.random()*5+"s";
+document.body.appendChild(heart);
+}
+</script>
+
+<!-- INTRO -->
+<div class="card page active" id="page0">
+<h1>For My Papa ❤️</h1>
+<p>Ready for something magical?</p>
+<button onclick="startQuiz()">Start</button>
+</div>
+
+<!-- QUIZ -->
+<div class="card page" id="quizPage">
+<h2 id="question"></h2>
+<div id="options"></div>
+<div class="wrongBox" id="wrongBox"></div>
+</div>
+
+<!-- CHOICE -->
+<div class="card page" id="choicePage">
+<h2>What would you like to open first? ❤️</h2>
+<button onclick="openLetter()">💌 Open Letter</button>
+<button onclick="openSurprise()">🎁 Open Surprise</button>
+</div>
+
+<!-- LETTER -->
+<div class="card page" id="letterPage">
+<h2>Tap the Envelope ❤️</h2>
+<div class="envelope" id="envelope" onclick="revealLetter()">
+<div class="flap"></div>
+<div class="letter">
+Dear Papa,<br><br>
+Happy Valentine’s Day to my first love ❤️<br><br>
+Thank you for pretending you don’t like taking more photos… but secretly smiling in every one 😌<br><br>
+I will always be your little girl.<br><br>
+Love you the most in the world.<br><br>
+Kalpana ❤️
+</div>
+</div>
+<div id="afterLetter" style="display:none;">
+<button onclick="openSurprise()">Now Open Surprise 🎁</button>
+</div>
+</div>
+
+<!-- SURPRISE -->
+<div class="card page" id="surprisePage">
+<h2>I love you the most in the world ❤️<br>(Don't tell Mumma 😌)</h2>
+<button onclick="showCertificate()">Open Your Surprise 🎁</button>
+<div id="afterSurprise" style="display:none;">
+<button onclick="openLetter()">Now Open Letter 💌</button>
+</div>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="page" id="certificatePage">
+<div class="certificate">
+<h2>🌟 Certificate of Honor 🌟</h2>
+<h1>WORLD’S BEST PAPA</h1>
+<p>Awarded for being my strength, protector and forever hero.</p>
+<h3>With Love, Kalpana ❤️</h3>
+</div>
+</div>
+
+<script>
+
+/* QUESTIONS */
+const questions=[
+{q:"What is Papa’s superpower?",options:["Fixing everything","Giving silent lectures","Unlimited patience","Acting strict but soft inside"],correct:[3]},
+{q:"What makes Papa happiest?",options:["Family together","Tea time","Me achieving something","Saving electricity"],correct:[2]},
+{q:"What is Papa’s favorite dialogue?",options:["Paise ped pe nahi ugte","Main sab dekh raha hoon","Phone side mein rakho","Theek hai"],correct:[0]},
+{q:"When are we happiest together?",options:["Family dinners","Road trips","Watching TV","Talking about life"],correct:[1]},
+{q:"What does Papa pretend he doesn’t like but enjoys?",options:["Taking more photos","Celebrations","Long conversations","Emotional moments"],correct:[0]},
+{q:"What is Papa secretly bad at?",options:["Hiding emotions","Technology","Saying no","Staying angry"],correct:[0,3]},
+{q:"If Papa had a title?",options:["Protector","Silent King","Strongest Pillar","Real Life Superhero"],correct:[0,1,2,3]},
+{q:"Will you always be my guide and support?",options:["Always","Forever","Till last breath","Obviously beta"],correct:[3]},
+{q:"What is Papa’s hidden soft spot?",options:["When I call randomly","When I hug","When I say thank you","When I succeed"],correct:[1]},
+{q:"What makes Papa truly proud?",options:["My honesty","My hard work","My kindness","Just being his child"],correct:[3]}
+];
+
+const wrongMessages=[
+"Papa focus 😌",
+"Think again hero ❤️",
+"Arre Papa that’s wrong 😭",
+"You can do better ❤️",
+"Hmmm try once more 😏",
+"Not this one Papa!",
+"Almost! But no ❤️"
+];
+
+let current=0;
+
+function startQuiz(){
+document.getElementById("page0").classList.remove("active");
+document.getElementById("quizPage").classList.add("active");
+loadQuestion();
+}
+
+function loadQuestion(){
+let q=questions[current];
+document.getElementById("question").innerText=q.q;
+let html="";
+q.options.forEach((opt,i)=>{
+html+=`<button onclick="checkAnswer(${i})">${opt}</button>`;
+});
+document.getElementById("options").innerHTML=html;
+}
+
+function checkAnswer(i){
+let q=questions[current];
+let wrongBox=document.getElementById("wrongBox");
+
+if(q.correct.includes(i)){
+current++;
+if(current<questions.length){
+loadQuestion();
+}else{
+document.getElementById("quizPage").classList.remove("active");
+document.getElementById("choicePage").classList.add("active");
+}
+}else{
+wrongBox.innerText=wrongMessages[Math.floor(Math.random()*wrongMessages.length)];
+wrongBox.classList.add("showWrong");
+document.getElementById("quizPage").classList.add("shake");
+setTimeout(()=>{
+wrongBox.classList.remove("showWrong");
+document.getElementById("quizPage").classList.remove("shake");
+},1200);
+}
+}
+
+function openLetter(){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("letterPage").classList.add("active");
+}
+
+function openSurprise(){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("surprisePage").classList.add("active");
+}
+
+function revealLetter(){
+document.getElementById("envelope").classList.add("open");
+document.getElementById("afterLetter").style.display="block";
+}
+
+function showCertificate(){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("certificatePage").classList.add("active");
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
